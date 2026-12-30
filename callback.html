@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProPromo — Retorno OAuth Mercado Livre</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --danger-soft: #fee2e2;
+      --danger-ink: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .box {
+      width: 100%;
+      max-width: 580px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .badge.error {
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+    }
+    h1 {
+      margin: 12px 0 8px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .field { margin-top: 16px; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--ink);
+      background: #f8fafc;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .hidden { display: none; }
+    #copyFeedback {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-top: 8px;
+    }
+    a.home-link {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <span id="statusBadge" class="badge">Endpoint OAuth 2.0</span>
+    <h1 id="statusTitle">Callback de Autorização — ProPromo</h1>
+    <p id="statusDesc">
+      Esta página recebe o código temporário de autorização do Mercado Livre para conectar a sua instância local do Afiliados HQ.
+    </p>
+
+    <section id="codeSection" class="hidden">
+      <div class="row">
+        <a id="localHandoffBtn" class="btn btn-primary" href="#">Conectar no Afiliados HQ local (porta 8787)</a>
+      </div>
+
+      <div class="field" style="max-width:190px;">
+        <label for="portInput">Porta local do painel</label>
+        <input id="portInput" type="number" min="1" max="65535" value="8787" />
+      </div>
+
+      <div class="field">
+        <label for="codeInput">Código de autorização (fallback manual)</label>
+        <input id="codeInput" type="text" readonly />
+      </div>
+
+      <div class="row">
+        <button id="copyBtn" type="button" class="btn btn-secondary">Copiar código</button>
+      </div>
+      <div id="copyFeedback" class="hidden">Código copiado para a área de transferência!</div>
+
+      <div class="note">
+        Dica: se preferir, você também pode colar o código acima (ou a URL completa desta página) em
+        <strong>Configurações → Mercado Livre API Oficial</strong> no seu painel Afiliados HQ.
+      </div>
+    </section>
+
+    <section id="errorSection" class="hidden">
+      <div class="note">
+        <strong>Detalhes:</strong> <span id="errorDetails"></span>
+      </div>
+    </section>
+
+    <p style="margin-top:22px;margin-bottom:0;font-size:0.84rem;">
+      <a class="home-link" href="./index.html">← Voltar para a página do ProPromo</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code") || "";
+      var state = params.get("state") || "";
+      var err = params.get("error") || "";
+      var errDesc = params.get("error_description") || "";
+
+      var badge = document.getElementById("statusBadge");
+      var title = document.getElementById("statusTitle");
+      var desc = document.getElementById("statusDesc");
+      var codeSection = document.getElementById("codeSection");
+      var errorSection = document.getElementById("errorSection");
+      var errorDetails = document.getElementById("errorDetails");
+      var codeInput = document.getElementById("codeInput");
+      var portInput = document.getElementById("portInput");
+      var handoffBtn = document.getElementById("localHandoffBtn");
+      var copyBtn = document.getElementById("copyBtn");
+      var copyFeedback = document.getElementById("copyFeedback");
+
+      function updateHandoffLink() {
+        var portNum = parseInt(portInput.value, 10);
+        if (!Number.isFinite(portNum) || portNum < 1 || portNum > 65535) {
+          portNum = 8787;
+        }
+        var target = "http://localhost:" + portNum + "/api/ml/oauth/callback?code=" + encodeURIComponent(code);
+        if (state) {
+          target += "&state=" + encodeURIComponent(state);
+        }
+        handoffBtn.setAttribute("href", target);
+        handoffBtn.textContent = "⚡ Conectar no Afiliados HQ local (porta " + portNum + ")";
+      }
+
+      if (err) {
+        badge.textContent = "Autorização recusada";
+        badge.className = "badge error";
+        title.textContent = "Não foi possível concluir a autorização";
+        desc.textContent = "O Mercado Livre retornou um erro durante o processo de login.";
+        errorDetails.textContent = err + (errDesc ? " — " + errDesc : "");
+        errorSection.className = "";
+        return;
+      }
+
+      if (code) {
+        badge.textContent = "Código recebido";
+        title.textContent = "Autorização concluída no Mercado Livre!";
+        desc.textContent = "Clique no botão abaixo para enviar o código diretamente ao seu Afiliados HQ local ou copie para colar manualmente no painel.";
+        codeInput.value = code;
+        updateHandoffLink();
+        codeSection.className = "";
+
+        portInput.addEventListener("input", updateHandoffLink);
+
+        copyBtn.addEventListener("click", function () {
+          var text = codeInput.value;
+          function showCopied() {
+            copyFeedback.className = "";
+            setTimeout(function () { copyFeedback.className = "hidden"; }, 3000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+              codeInput.focus();
+              codeInput.select();
+              document.execCommand("copy");
+              showCopied();
+            });
+          } else {
+            codeInput.focus();
+            codeInput.select();
+            document.execCommand("copy");
+            showCopied();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

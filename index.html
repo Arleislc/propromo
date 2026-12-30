@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProPromo — Promoções Profissionais e Monitoramento de Preços</title>
+  <meta name="description" content="ProPromo reúne curadoria diária de ofertas verificadas, histórico de preços de 90 dias e cupons públicos para Shopee e Mercado Livre." />
+  <meta property="og:title" content="ProPromo — Promoções Profissionais" />
+  <meta property="og:description" content="Curadoria inteligente de ofertas verificadas, alertas de queda de preço e cupons oficiais." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --amber-soft: #fef3c7;
+      --amber-ink: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #e6fffa 0%, var(--bg) 42%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    main { flex: 1; padding: 52px 0 44px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(1.8rem, 3.8vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0 0 24px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .info-box {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      font-size: 0.88rem;
+      border: 1px solid #fde68a;
+    }
+    .api-section {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .api-section h2 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+    }
+    .api-section ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .api-section li + li { margin-top: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">P</span>
+        <span>ProPromo · Promoções Profissionais</span>
+      </div>
+      <span class="pill">Curadoria Verificada · Brasil</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <span class="pill">Integrado via APIs Oficiais</span>
+        <h1>Monitoramento de ofertas reais, tendências e histórico de preços.</h1>
+        <p class="lead">
+          O <strong>ProPromo</strong> (integrado à plataforma <strong>Afiliados HQ</strong>) organiza
+          promoções verificadas, analisa quedas reais de preço ao longo de 90 dias e identifica os
+          produtos mais procurados em marketplaces oficiais como <strong>Mercado Livre</strong> e <strong>Shopee</strong>.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h2>Tendências e Mais Vendidos</h2>
+            <p>Acompanhamento de termos em alta e itens mais buscados por categoria por meio de integrações oficiais e autorizadas.</p>
+          </article>
+          <article class="card">
+            <h2>Histórico de Preços (90d)</h2>
+            <p>Registro transparente da evolução de preço de cada oferta monitorada para diferenciar descontos reais de falsas promoções.</p>
+          </article>
+          <article class="card">
+            <h2>Cupons e Compliance</h2>
+            <p>Validação de cupons públicos e regras automáticas para evitar códigos inválidos ou exclusivos de terceiros.</p>
+          </article>
+        </div>
+
+        <div class="api-section">
+          <h2>Sobre a integração com o Mercado Livre</h2>
+          <ul>
+            <li>Autenticação segura via <strong>OAuth 2.0 com PKCE</strong>, com autorização explícita do usuário titular.</li>
+            <li>Acesso somente leitura para consulta de tendências (<code>/trends/MLB</code>), destaques por categoria (<code>/highlights/MLB</code>), catálogo ativo (<code>/products/search</code>) e validação de anúncios (<code>/items/{id}</code>).</li>
+            <li>Respeito integral aos Termos de Uso das APIs oficiais, sem scraping nem exposição pública de credenciais ou tokens.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <strong>Transparência (CONAR):</strong> esta plataforma pode conter links de programas oficiais de afiliados (como Mercado Livre e Shopee). Compras realizadas por meio desses links podem gerar comissão sem custo adicional para o consumidor.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      ProPromo · Promoções Profissionais · Página oficial de apresentação e integração OAuth 2.0.
+    </div>
+  </footer>
+</body>
+</html>
